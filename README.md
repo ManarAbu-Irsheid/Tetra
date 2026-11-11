@@ -2,7 +2,14 @@
 
 An NLP system that matches news stories about the same event across different Arabic news sources, then compares how each source covers it: the wording used, the facts left out, and the tone, and estimates each source's bias.
 
-> **Status:** 🚧 In progress. The project is currently in the planning phase.
+> **Status:** 🚧 In progress. Data collection is done; matching and bias models are in development.
+
+## Team
+
+- Manar Abu-Irsheid
+- Alaa Badawi
+- Sadeel Aladamat
+- Balqees Rwias
 
 ## Overview
 
@@ -14,11 +21,14 @@ News outlets often cover the same event very differently. This project aims to m
 
 ## Data Sources
 
-| Source | Purpose |
-|---|---|
-| **SaudiNewsNet** | Development and experimentation only |
-| **Arabic Billion Words** | A small sample from two newspapers over a shared time period |
-| **RSS feeds** (2-3 contrasting sources) | Real-world results; collection starts early |
+| Source | Details |
+|--------|---------|
+| **SaudiNewsNet** | 30,050 articles from 14 Saudi newspapers, 21 Jul to 11 Aug 2015 (dates are crawl dates; reliable for about 51%) |
+| **RSS feeds** | 5 sources (BBC Arabic, Al Jazeera, Asharq Al-Awsat, Okaz, Sky News Arabia), collected daily, real publication dates |
+| **Arabic Billion Words** | A small sample from two newspapers over a shared time period (optional, not collected yet) |
+
+The datasets are stored in private Kaggle Datasets, not in this repository.
+Code: `src/clean_ar.py` (text cleaning), `src/load_snn.py`, `src/rss_collect.py`.
 
 ## Story Matching
 
@@ -54,10 +64,3 @@ Similarity alone is not enough to match two articles.
 - [ ] Build the pairwise comparison module
 - [ ] Generate the bias heatmap
 - [ ] Evaluate and document results
-
-## Team
-
-- Manar Abu-Irsheid
-- Alaa Badawi
-- Sadeel Aladamat
-- Balqees Rwias
