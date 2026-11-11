@@ -4,6 +4,13 @@ An NLP system that matches news stories about the same event across different Ar
 
 > **Status:** 🚧 In progress. Data collection is done; matching and bias models are in development.
 
+## Team
+
+- Manar Abu-Irsheid
+- Alaa Badawi
+- Sadeel Aladamat
+- Balqees Rwias
+
 ## Overview
 
 News outlets often cover the same event very differently. This project aims to make those differences visible by:
@@ -57,10 +64,3 @@ Similarity alone is not enough to match two articles.
 - [ ] Build the pairwise comparison module
 - [ ] Generate the bias heatmap
 - [ ] Evaluate and document results
-
-## Team
-
-- Manar Abu-Irsheid
-- Alaa Badawi
-- Sadeel Aladamat
-- Balqees Rwias
