@@ -4,7 +4,7 @@
 
 **Part of _Arabic News Coverage Comparison & Bias Detection_ · Team Tetra**
 
-**Branch:** `alaa` · **Author:** Alaa Badawi (Person 2)
+**Branch:** `alaa` · **Author:** Alaa Badawi 
 
 </div>
 
