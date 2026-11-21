@@ -4,7 +4,7 @@
 
 **Part of _Arabic News Coverage Comparison & Bias Detection_ · Team Tetra**
 
-**Branch:** `alaa` · **Author:** Alaa Badawi 
+**Branch:** `alaa` · **Author:** Alaa Badawi (Person 2)
 
 </div>
 
@@ -64,9 +64,13 @@ A wrong article sometimes scored higher and hid the true match (83 → 121 pairs
 | Near-duplicates (≥ 0.95) | 1,253 | — |
 | **Same-event pairs** | **618** | **121** |
 | Manual check | 100 random pairs | all 121 pairs |
-| **Precision** | **66%** | **74%** related · **46%** exact same event |
+| Exact same event (`2`) | 66 | 56 |
+| Same story (`1`) | 19 | 34 |
+| Unrelated (`0`) | 15 | 31 |
+| **Exact same event** | **66%** | **46%** |
+| **Related (1 or 2)** | **85%** | **74%** |
 
-**Labels used for Dataset 2:**
+**Labels (both datasets):**
 `2` = exactly the same event · `1` = same story, different development · `0` = unrelated
 
 ---
