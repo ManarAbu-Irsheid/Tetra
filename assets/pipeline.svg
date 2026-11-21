@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="900" height="300" rx="16" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+  </defs>
+  <g font-size="13" text-anchor="middle">
+    <rect x="20" y="40" width="140" height="70" rx="10" fill="#e0f2fe" stroke="#0284c7"/>
+    <text x="90" y="70" font-weight="600" fill="#0c4a6e">News Sources</text>
+    <text x="90" y="90" fill="#0c4a6e">SaudiNewsNet · RSS</text>
+
+    <rect x="200" y="40" width="140" height="70" rx="10" fill="#e0f2fe" stroke="#0284c7"/>
+    <text x="270" y="70" font-weight="600" fill="#0c4a6e">Preprocessing</text>
+    <text x="270" y="90" fill="#0c4a6e">Arabic normalization</text>
+
+    <rect x="380" y="40" width="160" height="70" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <text x="460" y="65" font-weight="600" fill="#78350f">Story Matching</text>
+    <text x="460" y="83" fill="#78350f">similarity + date</text>
+    <text x="460" y="99" fill="#78350f">+ shared entities</text>
+
+    <rect x="580" y="40" width="140" height="70" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <text x="650" y="70" font-weight="600" fill="#78350f">Matched Pairs</text>
+    <text x="650" y="90" fill="#78350f">same event, 2 sources</text>
+
+    <rect x="580" y="180" width="140" height="70" rx="10" fill="#ede9fe" stroke="#7c3aed"/>
+    <text x="650" y="210" font-weight="600" fill="#4c1d95">Bias Model</text>
+    <text x="650" y="230" fill="#4c1d95">BABE · AraBERT</text>
+
+    <rect x="380" y="180" width="160" height="70" rx="10" fill="#ede9fe" stroke="#7c3aed"/>
+    <text x="460" y="210" font-weight="600" fill="#4c1d95">Pairwise Comparison</text>
+    <text x="460" y="230" fill="#4c1d95">wording · omissions · tone</text>
+
+    <rect x="760" y="110" width="120" height="70" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="820" y="140" font-weight="600" fill="#14532d">Outputs</text>
+    <text x="820" y="160" fill="#14532d">Heatmap · Report</text>
+  </g>
+  <g stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M160 75 H196"/>
+    <path d="M340 75 H376"/>
+    <path d="M540 75 H576"/>
+    <path d="M650 110 V176"/>
+    <path d="M580 215 H544"/>
+    <path d="M720 75 H790 V106"/>
+    <path d="M720 215 H790 V184"/>
+  </g>
+</svg>
