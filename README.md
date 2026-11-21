@@ -1,63 +1,103 @@
-# Arabic News Coverage Comparison & Bias Detection 📰
+<div align="center">
 
-An NLP system that matches news stories about the same event across different Arabic news sources, then compares how each source covers it: the wording used, the facts left out, and the tone, and estimates each source's bias.
+# 🔗 Story Matching Module
 
-> **Status:** 🚧 In progress. The project is currently in the planning phase.
+**Part of _Arabic News Coverage Comparison & Bias Detection_ · Team Tetra**
 
-## Overview
+**Branch:** `alaa` · **Author:** Alaa Badawi (Person 2)
 
-News outlets often cover the same event very differently. This project aims to make those differences visible by:
+</div>
 
-1. Finding articles from different sources that report the same story.
-2. Comparing each pair of articles in detail.
-3. Detecting bias in each source and visualizing it.
+---
 
-## Data Sources
+## 🎯 Goal
 
-| Source | Purpose |
+Find pairs of articles from **different sources** that report the **same event**.
+These pairs are the input for the bias model (Person 3) and the comparison & heatmap (Person 4).
+
+<p align="center">
+  <img src="assets/matching.svg" alt="Matching pipeline" width="850">
+</p>
+
+---
+
+## 🗂️ Data
+
+Both datasets were collected and preprocessed by Manar (diacritics removed, Arabic letters normalized).
+
+| | Dataset | Articles | Sources | Period |
+|---|---|---|---|---|
+| **1** | SaudiNewsNet | 30,050 (used: 4,754 + 3,274) | 14 Saudi newspapers (used: Al Riyadh, Al Jazirah) | Jul–Aug 2015 |
+| **2** | RSS feeds | 767 | Al Jazeera, Sky News Arabia, Okaz, Asharq Al-Awsat, BBC Arabic | Nov 2026 |
+
+---
+
+## 🧰 Models (pretrained, used as tools)
+
+| Step | Model | What it does |
+|---|---|---|
+| Embedding | `paraphrase-multilingual-MiniLM-L12-v2` | Turns each article into a 384-number vector that represents its meaning |
+| NER | `CAMeL-Lab/bert-base-arabic-camelbert-mix-ner` | Extracts names of people, places and organizations |
+
+No model is trained in this module.
+
+---
+
+## ⚙️ Method
+
+1. **Embedding:** title + first 500 characters of each article → vector.
+2. **Cosine similarity:** compare every article with the articles of the other source(s).
+3. **Date window:** keep only candidates published within **±2 days**.
+4. **Shared entities:** the pair must share at least one name. Very frequent names (e.g. Riyadh, Trump, Iran) are ignored, since they do not identify a specific event.
+5. **Decision:** similarity **≥ 0.75** + at least one shared entity → same event.
+
+**Improvement in Dataset 2:** keep the **top 3** candidates per source instead of only the best one.
+A wrong article sometimes scored higher and hid the true match (83 → 121 pairs).
+
+---
+
+## 📊 Results
+
+| | Dataset 1 (SaudiNewsNet) | Dataset 2 (RSS) |
+|---|---|---|
+| Candidate pairs | 4,754 | 7,657 |
+| Near-duplicates (≥ 0.95) | 1,253 | — |
+| **Same-event pairs** | **618** | **121** |
+| Manual check | 100 random pairs | all 121 pairs |
+| **Precision** | **66%** | **74%** related · **46%** exact same event |
+
+**Labels used for Dataset 2:**
+`2` = exactly the same event · `1` = same story, different development · `0` = unrelated
+
+---
+
+## 🔍 Error Analysis
+
+| Error type | Example |
 |---|---|
-| **SaudiNewsNet** | Development and experimentation only |
-| **Arabic Billion Words** | A small sample from two newspapers over a shared time period |
-| **RSS feeds** (2-3 contrasting sources) | Real-world results; collection starts early |
+| Broken NER tokens | «أمم» matched Nations League with Africa Cup |
+| Broad names | «الأهلي», «قطر» appear in many unrelated stories |
+| Same actor, different action | two different condemnations by the same country |
+| Spelling variants | ترامب / ترمب , السعودية / المملكة العربية السعودية |
 
-## Story Matching
+---
 
-Two articles are considered the same story only if **all three** conditions hold:
+## 📁 Files
 
-1. **Semantic similarity:** the articles have a similar meaning.
-2. **Date proximity:** published within one to two days of each other.
-3. **Shared named entities:** they mention common people or places.
+```
+matching.ipynb                     # full pipeline for both datasets (run on Kaggle)
+results/
+├── pairs_snn.csv                  # Dataset 1 pairs (same_event + near_duplicate)
+├── pairs_rss.csv                  # Dataset 2 pairs
+├── check_100.csv                  # manual evaluation, Dataset 1
+└── check_rss_121_labeled.csv      # manual evaluation, Dataset 2 (0 / 1 / 2)
+```
 
-Similarity alone is not enough to match two articles.
+---
 
-## Bias Detection
+## ▶️ How to Run
 
-- **Training:** BABE dataset, using a multilingual model.
-- **Evaluation:** 300 Arabic sentences, manually labeled by the team.
-- **Comparison:** a baseline model vs. AraBERT.
-
-## Outputs
-
-- **Bias heatmap:** the bias level of each news source.
-- **Pairwise comparison report** for every matched pair of articles:
-  - Differences in wording
-  - Information omitted by each source
-  - Tone of each source
-
-## Roadmap
-
-- [ ] Start collecting RSS data
-- [ ] Prepare SaudiNewsNet and Arabic Billion Words samples
-- [ ] Build the story matching pipeline (similarity + date + entities)
-- [ ] Label 300 Arabic sentences for evaluation
-- [ ] Train the baseline model and AraBERT on BABE
-- [ ] Build the pairwise comparison module
-- [ ] Generate the bias heatmap
-- [ ] Evaluate and document results
-
-## Team
-
-- Manar Abu-Irsheid
-- Alaa Badawi
-- Sadeel Aladamat
-- Balqees Rwias
+1. Open `matching.ipynb` on Kaggle.
+2. Add inputs: `news-bias-data` and `news-bias-rss`.
+3. Settings: **GPU T4** and **Internet On**.
+4. **Run All** (~10 minutes). Outputs are saved to `/kaggle/working/`.

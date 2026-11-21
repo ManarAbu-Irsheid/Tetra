@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 230" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="900" height="230" rx="16" fill="#ffffff"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+  <g font-size="13" text-anchor="middle">
+    <rect x="15" y="70" width="130" height="80" rx="10" fill="#e0f2fe" stroke="#0284c7"/>
+    <text x="80" y="100" font-weight="600" fill="#0c4a6e">Articles</text>
+    <text x="80" y="118" fill="#0c4a6e">title + first</text>
+    <text x="80" y="134" fill="#0c4a6e">500 chars</text>
+
+    <rect x="180" y="70" width="140" height="80" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <text x="250" y="100" font-weight="600" fill="#78350f">1. Embedding</text>
+    <text x="250" y="118" fill="#78350f">MiniLM-L12-v2</text>
+    <text x="250" y="134" fill="#78350f">384-dim vector</text>
+
+    <rect x="355" y="70" width="140" height="80" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <text x="425" y="100" font-weight="600" fill="#78350f">2. Similarity</text>
+    <text x="425" y="118" fill="#78350f">cosine ≥ 0.75</text>
+    <text x="425" y="134" fill="#78350f">top-k candidates</text>
+
+    <rect x="530" y="70" width="140" height="80" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <text x="600" y="100" font-weight="600" fill="#78350f">3. Date Window</text>
+    <text x="600" y="118" fill="#78350f">published</text>
+    <text x="600" y="134" fill="#78350f">within ±2 days</text>
+
+    <rect x="705" y="70" width="180" height="80" rx="10" fill="#ede9fe" stroke="#7c3aed"/>
+    <text x="795" y="100" font-weight="600" fill="#4c1d95">4. Shared Entities</text>
+    <text x="795" y="118" fill="#4c1d95">CAMeLBERT-NER</text>
+    <text x="795" y="134" fill="#4c1d95">rare names only</text>
+
+    <text x="450" y="200" font-size="14" font-weight="600" fill="#14532d">→ same-event pairs (pairs_snn.csv · pairs_rss.csv)</text>
+  </g>
+  <g stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M145 110 H176"/><path d="M320 110 H351"/><path d="M495 110 H526"/><path d="M670 110 H701"/>
+  </g>
+</svg>
