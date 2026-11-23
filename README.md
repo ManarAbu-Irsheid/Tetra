@@ -29,6 +29,17 @@ News outlets often cover the same event very differently. This project aims to m
 
 ---
 
+## 👥 Team
+
+| Member | Role |
+|---|---|
+| Manar Abu-Irsheid | Data collection & preprocessing |
+| Alaa Badawi | Story matching |
+| Sadeel Aladamat | Bias detection model |
+| Balqees Rwias | Comparison & visualization |
+
+---
+
 | Source | Details |
 |--------|---------|
 | **SaudiNewsNet** | 30,050 articles from 14 Saudi newspapers (21 Jul to 11 Aug 2015). Used for development and experimentation. Dates are crawl dates, reliable for about 51%. |
@@ -83,15 +94,6 @@ Two articles are considered the same story only if **all three** conditions hold
 - [ ] Evaluate and document results
 
 ---
-
-## 👥 Team
-
-| Member | Role |
-|---|---|
-| Manar Abu-Irsheid | Data collection & preprocessing |
-| Alaa Badawi | Story matching |
-| Sadeel Aladamat | Bias detection model |
-| Balqees Rwias | Comparison & visualization |
 
 <div align="center">
 <sub>NLP Course Project · Team Tetra</sub>
