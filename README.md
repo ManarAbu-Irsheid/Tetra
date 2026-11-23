@@ -40,13 +40,16 @@ News outlets often cover the same event very differently. This project aims to m
 
 ---
 
+## 📂 Data Sources
+
 | Source | Details |
 |--------|---------|
 | **SaudiNewsNet** | 30,050 articles from 14 Saudi newspapers (21 Jul to 11 Aug 2015). Used for development and experimentation. Dates are crawl dates, reliable for about 51%. |
 | **RSS feeds** | 5 sources (BBC Arabic, Al Jazeera, Asharq Al-Awsat, Okaz, Sky News Arabia), collected between 8 and 20 Nov 2026 (about 774 articles), real publication dates. Used for real-world results and the demo. |
 | **Arabic Billion Words** | Postponed. Not collected yet. |
 
-The datasets are stored in private Kaggle Datasets (news-bias-data and news-bias-rss), not in this repository. Code: `src/clean_ar.py`, `src/load_snn.py`, `src/rss_collect.py`.
+> The datasets are stored in private Kaggle Datasets (`news-bias-data` and `news-bias-rss`), not in this repository.  
+> **Code:** `src/clean_ar.py`, `src/load_snn.py`, `src/rss_collect.py`.
 
 ---
 
