@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" font-family="Segoe UI, Tahoma, Noto Kufi Arabic, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef2ff"/><stop offset="1" stop-color="#fdf2f8"/>
+    </linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1e1b4b" flood-opacity=".18"/></filter>
+    <g id="crowd">
+      <circle cx="0" cy="0" r="9"/><rect x="-11" y="11" width="22" height="22" rx="10"/>
+    </g>
+  </defs>
+  <rect width="1200" height="400" rx="20" fill="url(#bg)"/>
+
+  <!-- Newspaper A (tilted left) -->
+  <g transform="rotate(-6 360 210)" filter="url(#sh)">
+    <rect x="190" y="60" width="340" height="290" rx="12" fill="#ffffff"/>
+    <text x="510" y="92" text-anchor="end" font-size="16" font-weight="800" fill="#1e293b">صحيفة أ</text>
+    <line x1="210" y1="104" x2="510" y2="104" stroke="#1e293b" stroke-width="2"/>
+    <rect x="210" y="116" width="300" height="100" rx="8" fill="#dbeafe"/>
+    <g fill="#3b82f6"><use href="#crowd" x="260" y="160"/><use href="#crowd" x="300" y="150"/><use href="#crowd" x="340" y="162"/><use href="#crowd" x="380" y="150"/><use href="#crowd" x="420" y="160"/><use href="#crowd" x="460" y="152"/></g>
+    <rect x="296" y="232" width="218" height="38" rx="8" fill="#bbf7d0"/>
+    <text x="510" y="259" text-anchor="end" font-size="24" font-weight="800" fill="#14532d">متظاهرون سلميون</text>
+    <text x="510" y="294" text-anchor="end" font-size="17" fill="#334155">يطالبون بحقوقهم في الشوارع</text>
+    <rect x="290" y="312" width="220" height="7" rx="3" fill="#e2e8f0"/>
+    <rect x="350" y="326" width="160" height="7" rx="3" fill="#e2e8f0"/>
+  </g>
+
+  <!-- Newspaper B (tilted right) -->
+  <g transform="rotate(6 840 210)" filter="url(#sh)">
+    <rect x="670" y="60" width="340" height="290" rx="12" fill="#ffffff"/>
+    <text x="990" y="92" text-anchor="end" font-size="16" font-weight="800" fill="#1e293b">صحيفة ب</text>
+    <line x1="690" y1="104" x2="990" y2="104" stroke="#1e293b" stroke-width="2"/>
+    <rect x="690" y="116" width="300" height="100" rx="8" fill="#fee2e2"/>
+    <g fill="#ef4444"><use href="#crowd" x="740" y="160"/><use href="#crowd" x="780" y="150"/><use href="#crowd" x="820" y="162"/><use href="#crowd" x="860" y="150"/><use href="#crowd" x="900" y="160"/><use href="#crowd" x="940" y="152"/></g>
+    <rect x="852" y="232" width="142" height="38" rx="8" fill="#fecaca"/>
+    <text x="990" y="259" text-anchor="end" font-size="24" font-weight="800" fill="#7f1d1d">مثيرو شغب</text>
+    <text x="990" y="294" text-anchor="end" font-size="17" fill="#334155">يعطلون حركة السير في المدينة</text>
+    <rect x="770" y="312" width="220" height="7" rx="3" fill="#e2e8f0"/>
+    <rect x="830" y="326" width="160" height="7" rx="3" fill="#e2e8f0"/>
+  </g>
+
+  <!-- Balance scale in the middle -->
+  <g transform="translate(600 205)">
+    <circle r="62" fill="#4f46e5" filter="url(#sh)"/>
+    <g stroke="#ffffff" stroke-width="4" stroke-linecap="round" fill="none">
+      <line x1="0" y1="-32" x2="0" y2="30"/>
+      <line x1="-22" y1="30" x2="22" y2="30"/>
+      <line x1="-34" y1="-18" x2="34" y2="-26"/>
+      <path d="M-34 -18 L-44 4 M-34 -18 L-24 4"/>
+      <path d="M34 -26 L24 -4 M34 -26 L44 -4"/>
+    </g>
+    <path d="M-48 4 Q-34 16 -20 4 Z" fill="#ffffff"/>
+    <path d="M20 -4 Q34 8 48 -4 Z" fill="#ffffff"/>
+    <circle cx="0" cy="-34" r="4" fill="#ffffff"/>
+  </g>
+
+  <text x="600" y="378" text-anchor="middle" font-size="17" font-weight="600" fill="#4338ca" letter-spacing="1">Same event · Different words · Hidden bias</text>
+</svg>
