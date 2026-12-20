@@ -29,13 +29,27 @@ News outlets often cover the same event very differently. This project aims to m
 
 ---
 
-## 🗂️ Data Sources
+## 👥 Team
 
-| Source | Purpose |
+| Member | Role |
 |---|---|
-| **SaudiNewsNet** | Development and experimentation only |
-| **Arabic Billion Words** | A small sample from two newspapers over a shared time period |
-| **RSS feeds** (2-3 contrasting sources) | Real-world results; collection starts early |
+| Manar Abu-Irsheid | Data collection & preprocessing |
+| Alaa Badawi | Story matching |
+| Sadeel Aladamat | Bias detection model |
+| Balqees Rwias | Comparison & visualization |
+
+---
+
+## 📂 Data Sources
+
+| Source | Details |
+|--------|---------|
+| **SaudiNewsNet** | 30,050 articles from 14 Saudi newspapers (21 Jul to 11 Aug 2015). Used for development and experimentation. Dates are crawl dates, reliable for about 51%. |
+| **RSS feeds** | 5 sources (BBC Arabic, Al Jazeera, Asharq Al-Awsat, Okaz, Sky News Arabia), collected between 8 and 20 Nov 2026 (about 774 articles), real publication dates. Used for real-world results and the demo. |
+| **Arabic Billion Words** | Postponed. Not collected yet. |
+
+> The datasets are stored in private Kaggle Datasets (`news-bias-data` and `news-bias-rss`), not in this repository.  
+> **Code:** `src/clean_ar.py`, `src/load_snn.py`, `src/rss_collect.py`.
 
 ---
 
@@ -74,7 +88,7 @@ Two articles are considered the same story only if **all three** conditions hold
 ## 🛣️ Roadmap
 
 - [x] Start collecting RSS data
-- [ ] Prepare SaudiNewsNet and Arabic Billion Words samples
+- [x] Prepare SaudiNewsNet (Arabic Billion Words sample postponed)
 - [x] Build the story matching pipeline (similarity + date + entities)
 - [ ] Label 300 Arabic sentences for evaluation
 - [ ] Train the baseline model and AraBERT on BABE
@@ -83,15 +97,6 @@ Two articles are considered the same story only if **all three** conditions hold
 - [ ] Evaluate and document results
 
 ---
-
-## 👥 Team
-
-| Member | Role |
-|---|---|
-| Manar Abu-Irsheid | Data collection & preprocessing |
-| Alaa Badawi | Story matching |
-| Sadeel Aladamat | Bias detection model |
-| Balqees Rwias | Comparison & visualization |
 
 <div align="center">
 <sub>NLP Course Project · Team Tetra</sub>
