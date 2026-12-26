@@ -1,3 +1,4 @@
+
 <div align="center">
 
 <img src="assets/banner.svg" alt="Same event, different words" width="900">
@@ -6,7 +7,7 @@
 
 **An NLP system that matches news stories about the same event across different Arabic news sources,<br>then compares how each source covers it: the wording used, the facts left out, and the tone, and estimates each source's bias.**
 
-![Status](https://img.shields.io/badge/status-in%20progress-orange)
+![Status](https://img.shields.io/badge/status-completed-brightgreen)
 ![Python](https://img.shields.io/badge/python-3.x-blue)
 ![NLP](https://img.shields.io/badge/NLP-Arabic-green)
 ![Team](https://img.shields.io/badge/team-Tetra-purple)
@@ -17,11 +18,13 @@
 
 ## 📌 Overview
 
-News outlets often cover the same event very differently. This project aims to make those differences visible by:
+News outlets often cover the same event very differently. This project provides an Arabic Natural Language Processing (NLP) system that makes these differences visible by:
 
 1. **Finding** articles from different sources that report the same story.
-2. **Comparing** each pair of articles in detail.
-3. **Detecting** bias in each source and visualizing it.
+2. **Comparing** matched pairs of articles in detail.
+3. **Detecting** potential media bias and visualizing differences across news sources.
+
+The project has been successfully completed and submitted as part of the NLP course.
 
 <p align="center">
   <img src="assets/pipeline.svg" alt="Project pipeline" width="850">
@@ -45,17 +48,18 @@ News outlets often cover the same event very differently. This project aims to m
 | Source | Details |
 |--------|---------|
 | **SaudiNewsNet** | 30,050 articles from 14 Saudi newspapers (21 Jul to 11 Aug 2015). Used for development and experimentation. Dates are crawl dates, reliable for about 51%. |
-| **RSS feeds** | 5 sources (BBC Arabic, Al Jazeera, Asharq Al-Awsat, Okaz, Sky News Arabia), collected between 8 and 20 Nov 2026 (about 774 articles), real publication dates. Used for real-world results and the demo. |
-| **Arabic Billion Words** | Postponed. Not collected yet. |
+| **RSS feeds** | 5 sources (BBC Arabic, Al Jazeera, Asharq Al-Awsat, Okaz, Sky News Arabia), collected between 8 and 20 Nov 2026 (about 774 articles), with real publication dates. Used for real-world analysis and the final demo. |
+| **Arabic Billion Words** | Considered during the planning phase but excluded from the final project scope. |
 
-> The datasets are stored in private Kaggle Datasets (`news-bias-data` and `news-bias-rss`), not in this repository.  
+> The datasets are stored in private Kaggle Datasets (`news-bias-data` and `news-bias-rss`), not in this repository.
+>
 > **Code:** `src/clean_ar.py`, `src/load_snn.py`, `src/rss_collect.py`.
 
 ---
 
 ## 🔗 Story Matching
 
-Two articles are considered the same story only if **all three** conditions hold:
+Two articles are considered to cover the same story only if **all three** conditions hold:
 
 | | Condition | Meaning |
 |---|---|---|
@@ -69,35 +73,57 @@ Two articles are considered the same story only if **all three** conditions hold
 
 ## ⚖️ Bias Detection
 
+The bias detection component estimates potential bias in news coverage using NLP models.
+
 - **Training:** BABE dataset, using a multilingual model.
 - **Evaluation:** 300 Arabic sentences, manually labeled by the team.
-- **Comparison:** a baseline model vs. AraBERT.
+- **Model comparison:** A baseline model vs. AraBERT.
 
 ---
 
-## 📊 Outputs
+## 📊 Project Outputs
 
-- **Bias heatmap:** the bias level of each news source.
-- **Pairwise comparison report** for every matched pair of articles:
-  - Differences in wording
-  - Information omitted by each source
-  - Tone of each source
+The completed system provides:
+
+- **Bias heatmap:** Visualization of the estimated bias level across news sources.
+- **Pairwise comparison reports** for matched pairs of articles:
+  - Differences in wording.
+  - Information omitted by each source.
+  - Tone of each source.
+- **Story matching results:** Identification of articles covering the same event across different Arabic news outlets.
+- **Model evaluation:** Comparison of bias detection model performance.
 
 ---
 
-## 🛣️ Roadmap
+## 🛣️ Project Milestones
 
-- [x] Start collecting RSS data
-- [x] Prepare SaudiNewsNet (Arabic Billion Words sample postponed)
+- [x] Collect RSS data
+- [x] Prepare and preprocess SaudiNewsNet
 - [x] Build the story matching pipeline (similarity + date + entities)
-- [ ] Label 300 Arabic sentences for evaluation
-- [ ] Train the baseline model and AraBERT on BABE
-- [ ] Build the pairwise comparison module
-- [ ] Generate the bias heatmap
-- [ ] Evaluate and document results
+- [x] Label 300 Arabic sentences for evaluation
+- [x] Train the baseline model and AraBERT on BABE
+- [x] Build the pairwise comparison module
+- [x] Generate the bias heatmap
+- [x] Evaluate and document results
+- [x] Complete and submit the final project
+
+---
+
+## 🎯 Project Status
+
+**Completed & Submitted ✅**
+
+All core project components have been implemented, integrated, evaluated, and documented.
+
+This project demonstrates the application of Arabic NLP techniques to news coverage comparison and automated media bias detection.
 
 ---
 
 <div align="center">
-<sub>NLP Course Project · Team Tetra</sub>
+
+**Developed by Team Tetra 💜**
+
+<sub>NLP Course Project · 2026</sub>
+
 </div>
+
